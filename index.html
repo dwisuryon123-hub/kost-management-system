@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIM Kost-Kostan — Pilih Peran</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="landing-page">
+  <main class="landing-card">
+    <header class="landing-header">
+      <div class="brand-logo">K</div>
+      <div>
+        <h1>Sistem Informasi Manajemen Kost-Kostan</h1>
+        <p>Pilih peran untuk membuka halaman yang sesuai</p>
+      </div>
+    </header>
+
+    <section class="landing-roles">
+      <!-- Pemilik Kost -->
+      <div class="role-box">
+        <h2>Pemilik Kost</h2>
+        <p>Kelola kamar, penghuni, tagihan, pembayaran, dan laporan.</p>
+        <a href="pages/dashboard.html" class="btn btn-primary btn-block">Masuk sebagai Pemilik</a>
+      </div>
+
+      <!-- Penghuni Kost -->
+      <div class="role-box">
+        <h2>Penghuni Kost</h2>
+        <p>Lihat kamar, tagihan, dan kirim bukti pembayaran.</p>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label for="select-kamar-penghuni">Pilih kamar Anda</label>
+          <select id="select-kamar-penghuni" class="form-control">
+            <option value="">-- Belum ada penghuni aktif --</option>
+          </select>
+          <p id="penghuni-empty-hint" class="role-hint" style="display: none;">
+            Saat ini belum ada penghuni terdaftar. Tambahkan penghuni melalui menu Pemilik terlebih dahulu.
+          </p>
+        </div>
+        <button type="button" id="btn-masuk-penghuni" class="btn btn-primary btn-block" onclick="masukPenghuni()">
+          Lihat Kamar &amp; Tagihan
+        </button>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      Sistem tidak memakai akun. Halaman yang tampil mengikuti peran yang dipilih.
+    </footer>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script>
+    async function initLanding() {
+      await initAppData();
+      const select = document.getElementById('select-kamar-penghuni');
+      const hint = document.getElementById('penghuni-empty-hint');
+      const aktif = getPenghuniAktifList();
+
+      if (!aktif.length) {
+        select.innerHTML = '<option value="">-- Belum ada penghuni aktif --</option>';
+        hint.style.display = 'block';
+        return;
+      }
+
+      hint.style.display = 'none';
+      select.innerHTML = '<option value="">-- Pilih kamar --</option>' +
+        aktif.map(p => `<option value="${p.id}">${escapeHTML(p.kamarNo)} - ${escapeHTML(p.nama)}</option>`).join('');
+    }
+
+    function masukPenghuni() {
+      const select = document.getElementById('select-kamar-penghuni');
+      if (!select.value) {
+        const aktif = getPenghuniAktifList();
+        showToast(
+          aktif.length
+            ? 'Pilih kamar Anda terlebih dahulu.'
+            : 'Belum ada penghuni aktif. Tambahkan di halaman Pemilik.',
+          'warning'
+        );
+        return;
+      }
+      sessionStorage.setItem('sim_kost_active_ph', select.value);
+      window.location.href = `pages/penghuni.html?id=${encodeURIComponent(select.value)}`;
+    }
+
+    initLanding();
+  </script>
+</body>
+</html>

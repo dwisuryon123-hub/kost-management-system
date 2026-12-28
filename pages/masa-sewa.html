@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Masa Sewa — SIM Kost-Kostan</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+      <div id="topbar-container"></div>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div>
+            <h1>Kelola Masa Sewa</h1>
+            <p>Atur dan perpanjang masa sewa penghuni</p>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <section class="card">
+            <div class="card-body">
+              <h3>Atur / perpanjang masa sewa</h3>
+              <div class="form-group">
+                <label for="ms-penghuni">Penghuni aktif</label>
+                <select id="ms-penghuni" class="form-control" onchange="onSelectMasaSewaPenghuni()"></select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ms-mulai">Tanggal mulai</label>
+                  <input type="date" id="ms-mulai" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="ms-berakhir">Tanggal berakhir</label>
+                  <input type="date" id="ms-berakhir" class="form-control" />
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="radio-group">
+                  <label class="radio-item">
+                    <input type="radio" name="ms-jenis" value="Perpanjangan" checked />
+                    Perpanjangan dari masa sewa sebelumnya
+                  </label>
+                  <label class="radio-item">
+                    <input type="radio" name="ms-jenis" value="Awal" />
+                    Masa sewa awal
+                  </label>
+                </div>
+              </div>
+              <div id="ms-error" class="alert alert-danger" style="display: none;"></div>
+              <button type="button" class="btn btn-primary" onclick="saveMasaSewa()">Simpan masa sewa</button>
+            </div>
+          </section>
+
+          <aside class="stack-gap">
+            <div class="card" style="margin-bottom: 0;">
+              <div class="card-body">
+                <h3>Masa sewa saat ini</h3>
+                <div class="info-grid" id="ms-current-info">
+                  <span class="lbl">Penghuni</span><span class="val">—</span>
+                  <span class="lbl">Periode</span><span class="val">—</span>
+                  <span class="lbl">Sisa waktu</span><span class="val">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+              <div class="card-header">Riwayat masa sewa</div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Jenis</th>
+                      <th>Mulai</th>
+                      <th>Berakhir</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ms-history-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/masa-sewa.js"></script>
+</body>
+</html>

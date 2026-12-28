@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Info Kamar &amp; Tagihan — SIM Kost-Kostan</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="tenant-page">
+  <div class="tenant-shell">
+    <!-- Header Hijau Teal -->
+    <header class="tenant-header">
+      <div class="greeting">Halo,</div>
+      <h2 id="ph-nama">Penghuni Kost</h2>
+      <div class="room-label" id="ph-kamar-label">Kamar —</div>
+    </header>
+
+    <main class="tenant-body">
+      <!-- State Kosong jika penghuni belum dipilih / tidak ditemukan -->
+      <section id="ph-empty-state" class="tenant-card" style="display: none; text-align: center; padding: 32px 20px;">
+        <h3 style="margin-bottom: 8px;">Data penghuni tidak ditemukan</h3>
+        <p style="font-size: 0.85rem; color: var(--g500); margin-bottom: 18px;">
+          Silakan pilih kamar Anda dari halaman awal.
+        </p>
+        <a href="../index.html" class="btn btn-primary btn-block">Kembali ke Pilih Peran</a>
+      </section>
+
+      <!-- UI-15: Info Kamar dan Tagihan -->
+      <section id="tab-info">
+        <div class="tenant-card">
+          <div style="font-size: 0.8rem; color: var(--g500);" id="ph-bill-period">Tagihan</div>
+          <div class="bill-amount" id="ph-bill-amount">Rp 0</div>
+          <div class="bill-sub" id="ph-bill-sub">Belum ada tagihan aktif</div>
+
+          <div style="margin-bottom: 14px;">
+            <div class="tenant-row">
+              <span class="lbl">Jatuh tempo</span>
+              <span class="val" id="ph-bill-due">—</span>
+            </div>
+            <div class="tenant-row">
+              <span class="lbl">Status</span>
+              <span class="val" id="ph-bill-status"><span class="badge badge-green">Lunas</span></span>
+            </div>
+          </div>
+
+          <div id="ph-reject-note" class="alert alert-danger" style="display: none;"></div>
+
+          <button type="button" id="ph-btn-upload" class="btn btn-primary btn-block" onclick="switchTenantTab('upload')" style="display: none;">
+            Unggah bukti pembayaran
+          </button>
+        </div>
+
+        <div class="tenant-card">
+          <h3>Info kamar</h3>
+          <div class="tenant-row">
+            <span class="lbl">Nomor kamar</span>
+            <span class="val" id="ph-room-no">—</span>
+          </div>
+          <div class="tenant-row">
+            <span class="lbl">Fasilitas</span>
+            <span class="val" id="ph-room-fas">—</span>
+          </div>
+          <div class="tenant-row">
+            <span class="lbl">Harga sewa</span>
+            <span class="val" id="ph-room-price">—</span>
+          </div>
+          <div class="tenant-row">
+            <span class="lbl">Masa sewa</span>
+            <span class="val" id="ph-lease-period">—</span>
+          </div>
+        </div>
+
+        <div class="tenant-card">
+          <h3>Riwayat pembayaran</h3>
+          <div id="ph-history-list"></div>
+        </div>
+      </section>
+
+      <!-- UI-16: Unggah Bukti Pembayaran -->
+      <section id="tab-upload" style="display: none;">
+        <div class="tenant-card">
+          <h3>Unggah Bukti Pembayaran</h3>
+
+          <div class="form-group">
+            <label for="ph-upload-bill">Tagihan yang dibayar</label>
+            <select id="ph-upload-bill" class="form-control" onchange="onUploadBillChange()"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="ph-upload-amount">Nominal yang ditransfer (Rp)</label>
+            <input type="number" id="ph-upload-amount" class="form-control" min="1" placeholder="Masukkan nominal transfer" />
+          </div>
+
+          <div class="form-group">
+            <label>Bukti transfer</label>
+            <div class="upload-area" onclick="document.getElementById('ph-file-input').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <p>Ketuk untuk memilih foto atau file</p>
+              <div class="filename" id="ph-file-name">Belum ada file dipilih (JPG, PNG, atau PDF maks. 5 MB)</div>
+            </div>
+            <input type="file" id="ph-file-input" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" style="display: none;" onchange="onFileSelected(this)" />
+          </div>
+
+          <div class="alert alert-warning">
+            Format dan ukuran file akan diperiksa sistem. File yang tidak sesuai akan ditolak.
+          </div>
+
+          <button type="button" id="ph-btn-submit-proof" class="btn btn-primary btn-block" onclick="submitBuktiTransfer()">
+            Kirim bukti
+          </button>
+        </div>
+
+        <div class="tenant-card">
+          <h3>Setelah dikirim</h3>
+          <p style="font-size: 0.84rem; color: var(--g700); line-height: 1.55;">
+            Status tagihan menjadi <span class="badge badge-blue">Menunggu Konfirmasi</span> sampai pemilik memeriksa bukti pembayaran Anda.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button type="button" class="bottom-nav-item active" id="nav-info" onclick="switchTenantTab('info')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>Kamar &amp; Tagihan</span>
+      </button>
+      <button type="button" class="bottom-nav-item" id="nav-upload" onclick="switchTenantTab('upload')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Unggah Bukti</span>
+      </button>
+      <a href="../index.html" class="bottom-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>
+        <span>Ganti Peran</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/penghuni.js"></script>
+</body>
+</html>

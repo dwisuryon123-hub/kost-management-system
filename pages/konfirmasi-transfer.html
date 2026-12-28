@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konfirmasi Pembayaran Transfer — SIM Kost-Kostan</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+      <div id="topbar-container"></div>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div>
+            <h1>Konfirmasi Pembayaran Transfer</h1>
+            <p>Periksa bukti transfer yang diunggah penghuni</p>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-header" id="kf-pending-header">Menunggu konfirmasi (0)</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Penghuni</th>
+                  <th>Kamar</th>
+                  <th>Periode</th>
+                  <th class="num">Nominal tagihan</th>
+                  <th>Diunggah</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="kf-pending-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" id="kf-detail-card" style="display: none;">
+          <div class="card-header" id="kf-detail-header">Detail pembayaran</div>
+          <div class="card-body">
+            <div class="split-layout">
+              <div>
+                <p style="font-size: 0.82rem; font-weight: 600; color: var(--g500); margin-bottom: 8px;">Bukti transfer</p>
+                <div class="proof-box" id="kf-proof-box"></div>
+              </div>
+
+              <div>
+                <div class="form-group">
+                  <label>Status pembayaran</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input type="radio" name="kf-status" value="Diterima" checked onchange="onKfStatusChange()" />
+                      Diterima (Lunas)
+                    </label>
+                    <label class="radio-item">
+                      <input type="radio" name="kf-status" value="Kurang Bayar" onchange="onKfStatusChange()" />
+                      Kurang Bayar
+                    </label>
+                    <label class="radio-item">
+                      <input type="radio" name="kf-status" value="Ditolak" onchange="onKfStatusChange()" />
+                      Ditolak
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group" id="kf-nominal-wrap">
+                  <label for="kf-nominal">Nominal diterima (Rp)</label>
+                  <input type="number" id="kf-nominal" class="form-control" min="0" />
+                </div>
+
+                <div class="form-group" id="kf-alasan-wrap" style="display: none;">
+                  <label for="kf-alasan">Alasan penolakan (wajib diisi bila ditolak)</label>
+                  <input type="text" id="kf-alasan" class="form-control" placeholder="Misal: foto buram / nominal tidak sesuai" />
+                </div>
+
+                <div id="kf-error" class="alert alert-danger" style="display: none;"></div>
+
+                <div style="display: flex; gap: 10px;">
+                  <button type="button" class="btn btn-primary" onclick="saveKonfirmasi()">Simpan status</button>
+                  <button type="button" class="btn btn-outline" onclick="closeKfDetail()">Batal</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/konfirmasi-transfer.js"></script>
+</body>
+</html>

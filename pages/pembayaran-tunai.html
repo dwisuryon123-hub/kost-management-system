@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input Pembayaran Tunai — SIM Kost-Kostan</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+      <div id="topbar-container"></div>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div>
+            <h1>Input Pembayaran Tunai</h1>
+            <p>Catat uang tunai yang diterima dari penghuni</p>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <section class="card">
+            <div class="card-body">
+              <h3>Form pembayaran</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pt-penghuni">Penghuni</label>
+                  <select id="pt-penghuni" class="form-control" onchange="onPtPenghuniChange()"></select>
+                </div>
+                <div class="form-group">
+                  <label for="pt-tagihan">Tagihan</label>
+                  <select id="pt-tagihan" class="form-control" onchange="updatePtSummary()"></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pt-tgl">Tanggal bayar</label>
+                  <input type="date" id="pt-tgl" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label>Metode</label>
+                  <input type="text" class="form-control" value="Tunai" readonly />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="pt-jumlah">Jumlah diterima (Rp)</label>
+                <input type="number" id="pt-jumlah" class="form-control" min="0" placeholder="0" oninput="updatePtSummary()" />
+              </div>
+
+              <div id="pt-error" class="alert alert-danger" style="display: none;"></div>
+
+              <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn btn-primary" onclick="savePembayaranTunai()">Simpan pembayaran</button>
+                <button type="button" class="btn btn-outline" onclick="resetPtForm()">Batal</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="stack-gap">
+            <div class="card" style="margin-bottom: 0;">
+              <div class="card-body">
+                <h3>Ringkasan tagihan</h3>
+                <div class="summary-row"><span class="lbl">Total tagihan</span><span class="val" id="pt-s-total">—</span></div>
+                <div class="summary-row"><span class="lbl">Sudah dibayar</span><span class="val" id="pt-s-bayar">—</span></div>
+                <div class="summary-row"><span class="lbl">Diterima sekarang</span><span class="val" id="pt-s-terima">—</span></div>
+                <div class="summary-row"><span class="lbl">Sisa</span><span class="val" id="pt-s-sisa" style="font-weight: 700;">—</span></div>
+                <div class="summary-row"><span class="lbl">Status akhir</span><span class="val" id="pt-s-status">—</span></div>
+              </div>
+            </div>
+            <div id="pt-warning" class="alert alert-danger" style="display: none; margin-bottom: 0;"></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pembayaran-tunai.js"></script>
+</body>
+</html>

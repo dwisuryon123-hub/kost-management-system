@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Kamar — SIM Kost-Kostan</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+      <div id="topbar-container"></div>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div>
+            <h1>Data Kamar</h1>
+            <p>Kelola kamar, fasilitas, harga sewa, dan status kamar (limit maksimal 10 kamar)</p>
+          </div>
+          <div class="page-header-actions">
+            <span class="badge badge-teal" id="kamar-limit-badge">10 / 10 kamar</span>
+            <button type="button" class="btn btn-primary" id="btn-tambah-kamar" onclick="openKamarForm(null)">+ Tambah Kamar</button>
+          </div>
+        </div>
+
+        <div id="kamar-limit-alert" class="alert alert-info" style="display: none;"></div>
+
+        <div class="split-layout">
+          <!-- Tabel Kamar -->
+          <section class="card">
+            <div class="toolbar">
+              <div class="search-wrap">
+                <span class="search-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <input type="text" class="form-control" id="kamar-search" placeholder="Cari nomor kamar atau fasilitas..." oninput="onKamarSearch()" />
+              </div>
+              <select class="form-control" id="kamar-filter-status" style="width: auto; min-width: 150px;" onchange="onKamarSearch()">
+                <option value="">Semua status</option>
+                <option value="Terisi">Terisi</option>
+                <option value="Kosong">Kosong</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No. kamar</th>
+                    <th>Fasilitas</th>
+                    <th class="num">Harga sewa / bulan</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="kamar-tbody"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="kamar-info"></span>
+              <div class="pagination" id="kamar-pagination"></div>
+            </div>
+          </section>
+
+          <!-- Form Tambah / Ubah Kamar -->
+          <aside class="card">
+            <div class="card-body">
+              <h3 id="kamar-form-title">Tambah kamar baru</h3>
+
+              <div class="form-group">
+                <label for="fk-no">Nomor kamar *</label>
+                <input type="text" id="fk-no" class="form-control" placeholder="Misal: 206" />
+              </div>
+              <div class="form-group">
+                <label for="fk-fas">Fasilitas *</label>
+                <input type="text" id="fk-fas" class="form-control" placeholder="Kasur, lemari, kipas" />
+              </div>
+              <div class="form-group">
+                <label for="fk-hrg">Harga sewa per bulan (Rp) *</label>
+                <input type="number" id="fk-hrg" class="form-control" min="1" placeholder="900000" />
+              </div>
+              <div class="form-group">
+                <label for="fk-sts">Status</label>
+                <select id="fk-sts" class="form-control">
+                  <option value="Kosong">Kosong</option>
+                  <option value="Terisi">Terisi</option>
+                </select>
+              </div>
+
+              <div id="kamar-form-error" class="alert alert-danger" style="display: none;"></div>
+
+              <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn btn-primary" id="btn-simpan-kamar" onclick="saveKamar()">Simpan</button>
+                <button type="button" class="btn btn-outline" onclick="resetKamarForm()">Batal</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div class="modal-overlay" id="modal-hapus-kamar">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Konfirmasi Hapus Kamar</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-hapus-kamar')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="hapus-kamar-msg" style="font-size: 0.9rem; color: var(--g700);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modal-hapus-kamar')">Batal</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-hapus-kamar">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/data-kamar.js"></script>
+</body>
+</html>

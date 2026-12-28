@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penghuni Masuk dan Keluar — SIM Kost-Kostan</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+      <div id="topbar-container"></div>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div>
+            <h1>Penghuni Masuk dan Keluar</h1>
+            <p>Catat perpindahan penghuni; status kamar berubah otomatis</p>
+          </div>
+        </div>
+
+        <div class="split-layout-even" style="margin-bottom: 20px;">
+          <!-- Catat Penghuni Masuk -->
+          <section class="card">
+            <div class="card-body">
+              <h3>Catat penghuni masuk</h3>
+              <div class="form-group">
+                <label for="mk-in-penghuni">Penghuni (belum menempati kamar)</label>
+                <select id="mk-in-penghuni" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="mk-in-kamar">Kamar (hanya yang kosong)</label>
+                <select id="mk-in-kamar" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="mk-in-tgl">Tanggal masuk</label>
+                <input type="date" id="mk-in-tgl" class="form-control" />
+              </div>
+              <div id="mk-in-error" class="alert alert-danger" style="display: none;"></div>
+              <button type="button" class="btn btn-primary" onclick="saveMasuk()">Simpan</button>
+            </div>
+          </section>
+
+          <!-- Catat Penghuni Keluar -->
+          <section class="card">
+            <div class="card-body">
+              <h3>Catat penghuni keluar</h3>
+              <div class="form-group">
+                <label for="mk-out-penghuni">Penghuni aktif</label>
+                <select id="mk-out-penghuni" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="mk-out-tgl">Tanggal keluar</label>
+                <input type="date" id="mk-out-tgl" class="form-control" />
+              </div>
+              <div class="alert alert-warning">
+                Kamar akan berstatus <strong>Kosong</strong> setelah penghuni dicatat keluar.
+              </div>
+              <div id="mk-out-error" class="alert alert-danger" style="display: none;"></div>
+              <button type="button" class="btn btn-primary" onclick="saveKeluar()">Konfirmasi keluar</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-header">Riwayat penghuni masuk dan keluar</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Penghuni</th>
+                  <th>Kamar</th>
+                  <th>Tanggal masuk</th>
+                  <th>Tanggal keluar</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="hunian-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/masuk-keluar.js"></script>
+</body>
+</html>

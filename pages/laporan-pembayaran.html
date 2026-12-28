@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Pembayaran — SIM Kost-Kostan</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+      <div id="topbar-container"></div>
+
+      <main class="content-area">
+        <div class="print-only-header">
+          <h2>Laporan Pembayaran — SIM Kost-Kostan</h2>
+          <p id="lpb-print-period"></p>
+        </div>
+
+        <div class="page-header no-print">
+          <div>
+            <h1>Laporan Pembayaran</h1>
+            <p>Daftar pembayaran per periode</p>
+          </div>
+        </div>
+
+        <section class="card no-print">
+          <div class="filter-row">
+            <div class="filter-field">
+              <label for="lpb-bulan">Bulan</label>
+              <select id="lpb-bulan" class="form-control"></select>
+            </div>
+            <div class="filter-field">
+              <label for="lpb-tahun">Tahun</label>
+              <select id="lpb-tahun" class="form-control"></select>
+            </div>
+            <div class="filter-field">
+              <label for="lpb-metode">Metode</label>
+              <select id="lpb-metode" class="form-control">
+                <option value="Semua">Semua</option>
+                <option value="Transfer">Transfer</option>
+                <option value="Tunai">Tunai</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="lpb-status">Status</label>
+              <select id="lpb-status" class="form-control">
+                <option value="Semua">Semua</option>
+                <option value="Diterima">Diterima</option>
+                <option value="Menunggu">Menunggu</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button type="button" class="btn btn-primary" onclick="renderLaporanPembayaran()">Tampilkan</button>
+              <button type="button" class="btn btn-outline" onclick="window.print()">Cetak</button>
+              <button type="button" class="btn btn-outline" onclick="eksporPembayaranCSV()">Ekspor</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">Report pembayaran</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tgl bayar</th>
+                  <th>Penghuni</th>
+                  <th>Kamar</th>
+                  <th>Periode tagihan</th>
+                  <th>Metode</th>
+                  <th class="num">Jumlah</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="lpb-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-total-row">
+            <span>Total pembayaran diterima</span>
+            <span id="lpb-total">Rp 0</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/laporan-pembayaran.js"></script>
+</body>
+</html>

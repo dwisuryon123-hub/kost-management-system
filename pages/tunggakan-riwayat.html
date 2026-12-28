@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tunggakan &amp; Riwayat Pembayaran — SIM Kost-Kostan</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+      <div id="topbar-container"></div>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div>
+            <h1>Tunggakan dan Riwayat Pembayaran</h1>
+            <p>Pantau tunggakan dan seluruh riwayat pembayaran penghuni</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap;">
+          <div class="search-wrap" style="max-width: 440px;">
+            <span class="search-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input type="text" id="tr-search" class="form-control" placeholder="Cari nama penghuni atau nomor kamar..." oninput="renderTunggakanRiwayat()" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="renderTunggakanRiwayat()">Cari</button>
+        </div>
+
+        <section class="card">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" id="btn-tab-tunggakan" onclick="switchTrTab('tunggakan')">Tunggakan</button>
+            <button type="button" class="tab-btn" id="btn-tab-riwayat" onclick="switchTrTab('riwayat')">Riwayat pembayaran</button>
+          </div>
+
+          <div id="tab-tunggakan" class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Penghuni</th>
+                  <th>Kamar</th>
+                  <th>Periode</th>
+                  <th class="num">Nominal</th>
+                  <th class="num">Sudah dibayar</th>
+                  <th class="num">Sisa</th>
+                  <th>Jatuh tempo</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tr-tunggakan-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="tab-riwayat" class="table-wrap" style="display: none;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Penghuni</th>
+                  <th>Kamar</th>
+                  <th>Periode</th>
+                  <th>Metode</th>
+                  <th class="num">Jumlah</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tr-riwayat-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/tunggakan-riwayat.js"></script>
+</body>
+</html>
